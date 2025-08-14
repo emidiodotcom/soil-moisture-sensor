@@ -5,10 +5,6 @@
 // Pinos do LCD: RS, E, D4, D5, D6, D7
 LiquidCrystal lcd(19, 18, 17, 16, 4, 2);
 
-/*******************************************
-*	Função para leitura de pulsos do sensor
-*	de umidade de solo. 
-*******************************************/
 int smoi_get_data()
 {
 	int sensor_data = analogRead(SMOI_SENSOR_PIN);    
@@ -28,10 +24,8 @@ void setup()
 
 void loop()
 {
-  // Armazena o valor obtido pelo sensor
   int soil_data = smoi_get_data();
   
-  // Exibe no display LCD valor da variável
   lcd.setCursor(0, 0);
   lcd.print("Leitura:");
   lcd.setCursor(9, 0);
